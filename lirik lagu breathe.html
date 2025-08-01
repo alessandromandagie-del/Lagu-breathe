@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Lyrics Display</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #111;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .lyrics-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 600px;
+            height: auto;
+            overflow: hidden;
+            z-index: 1000;
+            pointer-events: none;
+            text-align: center;
+        }
+        
+        .lyrics-line {
+            position: relative;
+            width: 100%;
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.5);
+            line-height: 1.6;
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(-30px);
+            will-change: transform, opacity;
+            transition: all 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        
+        .lyrics-line.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .lyrics-line.fading {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+<body>
+    <div class="lyrics-container" id="lyricsContainer"></div>
+
+    <script>
+        const lyrics = [
+            "What's that supposed to be about, baby?",
+            "Go free up your vibe, stop acting crazy",
+            "Reminiscing all the good times daily",
+            "Try and pull that, got me acting shady",
+            "What's that supposed to be about, baby?",
+            "Go free up your vibe, stop acting crazy",
+            "You know I give you the good loving daily",
+            "Try and pull that, got me actin' shady"
+        ];
+        
+        const container = document.getElementById('lyricsContainer');
+        let currentIndex = 0;
+        const speed = 3000; // Medium speed animation
+        const lineHeight = 50; // More spacing between lines
+        
+        function displayLyric() {
+            if (currentIndex >= lyrics.length) {
+                currentIndex = 0; // Loop back to start
+                // Clear all existing lyrics before restarting
+                container.innerHTML = '';
+            }
+            
+            // Create new lyric element
+            const lyricElement = document.createElement('div');
+            lyricElement.className = 'lyrics-line';
+            lyricElement.textContent = lyrics[currentIndex];
+            container.appendChild(lyricElement);
+            
+            // Force reflow
+            void lyricElement.offsetHeight;
+            
+            // Animate in
+            lyricElement.classList.add('active');
+            
+            // After a delay, animate out and remove
+            setTimeout(() => {
+                lyricElement.classList.add('fading');
+                
+                setTimeout(() => {
+                    lyricElement.remove();
+                }, 800); // Match transition time
+            }, speed - 800);
+            
+            // Center each line automatically through CSS
+            
+            currentIndex++;
+            
+            setTimeout(displayLyric, speed);
+        }
+        
+        // Start the animation
+        displayLyric();
+    </script>
+</body>
+</html>
